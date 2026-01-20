@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Binary Converter</title>
+    <style>
+        :root {
+            --primary: #00ff41;
+            --bg: #0d0208;
+            --surface: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg);
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--surface);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 { text-align: center; border-bottom: 1px solid var(--primary); padding-bottom: 10px; }
+
+        .field-group { margin-bottom: 1.5rem; }
+
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: #000;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px;
+            box-sizing: border-box;
+            resize: vertical;
+            font-size: 1rem;
+        }
+
+        textarea:focus { outline: 2px solid var(--primary); }
+
+        .arrow { text-align: center; font-size: 1.5rem; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Binary Translator</h1>
+    
+    <div class="field-group">
+        <label for="textInput">Text (Letters, Numbers, Symbols):</label>
+        <textarea id="textInput" placeholder="Type anything here..."></textarea>
+    </div>
+
+    <div class="arrow">⇅</div>
+
+    <div class="field-group">
+        <label for="binaryInput">Binary Code:</label>
+        <textarea id="binaryInput" placeholder="01001000 01101001..."></textarea>
+    </div>
+</div>
+
+<script>
+    const textInput = document.getElementById('textInput');
+    const binaryInput = document.getElementById('binaryInput');
+
+    // Convert Text to Binary
+    textInput.addEventListener('input', () => {
+        const text = textInput.value;
+        const binary = text.split('').map(char => {
+            return char.charCodeAt(0).toString(2).padStart(8, '0');
+        }).join(' ');
+        binaryInput.value = binary;
+    });
+
+    // Convert Binary to Text
+    binaryInput.addEventListener('input', () => {
+        const binary = binaryInput.value.replace(/[^01\s]/g, ''); // Clean non-binary
+        const binaryArray = binary.trim().split(/\s+/);
+        
+        try {
+            const text = binaryArray.map(bin => {
+                if (bin.length > 0) {
+                    return String.fromCharCode(parseInt(bin, 2));
+                }
+                return '';
+            }).join('');
+            textInput.value = text;
+        } catch (e) {
+            // Silently handle incomplete binary strings while typing
+        }
+    });
+</script>
+
+</body>
+</html>
